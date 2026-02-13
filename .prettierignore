@@ -1,0 +1,35 @@
+# Dependencies
+**/node_modules        # Ignore 'node_modules' folder anywhere in the project
+node_modules           # Ignore 'node_modules' folder (repeated for extra caution)
+
+# TypeScript
+*.d.ts                 # Ignore TypeScript definition files
+
+# Build outputs
+dist/                  # Ignore 'dist' folder (production build output)
+build/                  # Ignore 'build' folder (common build output folder)
+
+# TypeScript build info
+*.tsbuildinfo          # Ignore TypeScript build information files
+
+# Editor/IDE files
+.idea/                 # Ignore '.idea' folder (JetBrains IDEs like WebStorm)
+.vscode/               # Ignore '.vscode' folder (VSCode)
+
+# Test coverage
+coverage/              # Ignore test coverage reports
+
+# Minified and source map files
+*.min.js               # Ignore minified JavaScript files
+*.min.css              # Ignore minified CSS files
+*.map                  # Ignore source map files
+
+# System files
+.DS_Store              # Ignore '.DS_Store' (macOS)
+Thumbs.db              # Ignore 'Thumbs.db' (Windows)
+
+# Log files
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

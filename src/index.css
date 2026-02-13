@@ -1,0 +1,32 @@
+/** Importing Raleway font from google-fonts */
+@import url('https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap');
+
+@import 'tailwindcss';
+
+@theme {
+  /** override default fonts */
+  /*1st way */
+  --default-font-family: var(--font-Raleway);
+
+  /*2nd way */
+  /* --font-*: initial;
+  --font-sans: 'Raleway', 'sans-serif'; */
+  /* --font-serif: 'Raleway', 'serif'; */
+  /* --font-mono: 'Raleway', 'monospace'; */
+
+  /** Adding Custom Raleway font */
+  --font-Raleway: 'Raleway', 'sans-serif';
+
+  /** Custom colors for Web/App */
+  --color-primary-blue-dark: #011938;
+  --color-primary-blue: #3772ff;
+  --color-primary-white: #ffffff;
+
+  --color-secondary-blue-dark: #6a7391;
+  --color-secondary-blue: #eaf1ff;
+
+  --color-tertiary-black: #000000;
+  --color-tertiary-background: #f8faff;
+
+  --color-red: #9c0000;
+}

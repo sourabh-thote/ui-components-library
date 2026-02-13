@@ -1,0 +1,178 @@
+{
+  "compilerOptions": {
+    // Enables faster builds by storing incremental build info.Recompile only changed files and their dependencies
+    // Without this, every compilation starts fresh
+    "incremental": true,
+
+    // Enable incremental compilation -> used in larger projects or when build performance is critical
+    // Location Where TypeScript stores incremental build information for faster rebuilds.
+    "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.app.tsbuildinfo",
+
+    // Sets JavaScript version for the output files.
+    // This allows us to use modern JavaScript features like (async/await, optional chaining,) that will be transpiled/transformed appropriately by modern browsers or tools like Vite
+    "target": "ESNext",
+
+    // Ensures that class properties are created using the ECMAScript standard method (Object.defineProperty),
+    //when  "useDefineForClassFields": false => this.property = value;
+    //when "useDefineForClassFields": true => Object.defineProperty(this, 'property', { value: value, writable: true, enumerable: true, configurable: true });
+    "useDefineForClassFields": true,
+
+    // Include type definitions for various environments and APIs
+    // "DOM" adds browser types like 'document' and 'window'
+    // "DOM.Iterable" adds support for Array.from() and spreads
+    // "ESNext" includes definitions for the latest JavaScript features
+    "lib": ["DOM", "DOM.Iterable", "ESNext"],
+
+    //Typescript will generates JavaScript code that uses latest ECMAScript features like import/export
+    "module": "ESNext",
+
+    // Output directory for compiled JavaScript files.
+    "outDir": "dist",
+
+    // Skip type checking of declaration files (.d.ts files)
+    // This speeds up compilation by trusting that third-party package types are correct
+    "skipLibCheck": true,
+
+    // Allows JavaScript files to be included in the TypeScript project and undergo type checking.
+    "allowJs": true,
+
+    // Enables TypeScript type checking on JavaScript files
+    // Only works when allowJs is also set to true
+    // This provides type checking benefits even for .js/.jsx files
+    // Especially useful when:
+    // 1. Migrating from JavaScript to TypeScript gradually
+    // 2. Working with JavaScript files that have JSDoc comments
+    // 3. Catching type-related errors in JavaScript files
+    // TODO => Gives Error in eslint.config.js
+    // * "checkJs": true,
+
+    // Specifies the base directory for module resolution.
+    //Setting it to "." means the base directory is the same as the tsconfig.json location.
+    // Setting it to the project's root directory allows importing modules using paths relative to the project root.
+    "baseUrl": ".",
+
+    "paths": {
+      // Path mapping for cleaner imports (e.g., "@/components" -> "src/components")
+      // This allows using "@/" instead of relative paths like "../../"
+      "@/*": ["./src/*"]
+    },
+
+    // Allows using default import syntax for modules that do not have a default export,
+    // For example, allows "import React from 'react'" even if React uses named exports
+    "allowSyntheticDefaultImports": true,
+
+    // *allowSyntheticDefaultImports allows TypeScript to treat non-ESModule modules as if they have a default export, whereas esModuleInterop ensures that the module system can correctly handle importing modules in a way that is compatible between ESModules and CommonJS.
+
+    //When enabled, it allows you to import CommonJS modules using the default import syntax, even though CommonJS modules typically don't have a "default" export.
+    "esModuleInterop": true,
+
+    // Ensures that accessing properties via an index (e.g., object[key]) will require type-checking for undefined values.
+    //TODO -> If it start giving too many errors, you can disable it by setting it to false.
+    "noUncheckedIndexedAccess": true,
+
+    // Generates corresponding ".d.ts" declaration files for TypeScript files, enabling type information for consumers of the module.
+    //Declaration files provide type information, which is useful if you're building a library or module that other TypeScript projects will consume.
+    //? Use for your own private repo like (components)
+    // * "declaration": true,
+
+    // Specifies the directory where the generated ".d.ts" declaration files will be placed.
+    // * "declarationDir": "dist/types",
+
+    // Enables support for decorators, a feature used in some libraries and frameworks like Angular.
+    //"experimentalDecorators": true
+
+    // Emits design-type metadata for decorated classes and methods, useful for reflection and dependency injection frameworks.
+    //"emitDecoratorMetadata": true
+
+    /**
+     * * Bundler mode
+     */
+
+    // Optimizes module resolution for bundlers like Vite and esbuild, improving support for ESModules and modern JavaScript features.
+    "moduleResolution": "bundler",
+
+    // Allows importing TypeScript files with the ".ts" extension explicitly in import statements.
+    //import { myFunction } from './myFile.ts'; // Works because the .ts extension is explicitly allowed
+    "allowImportingTsExtensions": true,
+
+    // Allows importing JSON files as modules
+    // Enabling TypeScript to type-check and import them directly into Typescript files.
+    "resolveJsonModule": true,
+
+    // Ensures that each file is treated as an isolated module, preventing certain TypeScript features that rely on cross-file analysis.
+    "isolatedModules": true,
+
+    // Enforces TypeScript to treat all files as ESModules, regardless of their file extension or content.
+    //Vite (and other modern bundlers) automatically treat every file as a module by default
+    // @default :"auto"
+    // * make it "force" only if you need it.
+    "moduleDetection": "auto",
+
+    // Prevents TypeScript from generating any output files (like .js or .d.ts), useful for type-checking without transpiling code.
+    // We want Vite to handle the compilation, so we don't need TypeScript to generate files
+    "noEmit": true,
+
+    // Enables the new JSX transform introduced in React 17
+    // "react-jsx" means we don't need to import React in every file (new JSX transform)
+    "jsx": "react-jsx",
+
+    /**
+     * * Linting
+     */
+
+    // Enables all strict type-checking options in TypeScript
+    "strict": true,
+
+    // Report errors for unused local variables
+    "noUnusedLocals": true,
+
+    // Report errors for unused function parameters
+    "noUnusedParameters": true,
+
+    // Ensures that all code paths in a function return a value or throw an error,
+    // helping to catch potential bugs caused by missing return statements.
+    "noImplicitReturns": true,
+
+    // Requires explicit type annotations for 'this' to avoid errors
+    // This option raises an error when `this` is used in a way that could be implicitly inferred as `any`.
+    "noImplicitThis": true,
+
+    // Ensures that variables, parameters, and return types must have an explicit type or be inferred correctly, preventing implicit 'any' type.
+    "noImplicitAny": true,
+
+    // Ensures that 'null' and 'undefined' are treated as distinct types and must be explicitly handled.
+    //  When set to true, variables cannot be assigned `null` or `undefined` unless explicitly declared to allow them.
+    // Prevents runtime errors from trying to use null/undefined values
+    "strictNullChecks": true,
+
+    // Ensures that each case in a switch statement ends with a break, return, or throw to prevent accidental fall-through.
+    "noFallthroughCasesInSwitch": true,
+
+    // Report errors for imports that are not used as values
+    // Prevents accidental imports of unused parts of a module
+    // This helps to keep the codebase clean and free of unnecessary imports
+    "noUncheckedSideEffectImports": true,
+
+    // Ensures that file names are used consistently with the correct casing across the project.
+    "forceConsistentCasingInFileNames": true,
+
+    //  TypeScript will display the full error message without truncating it
+    "noErrorTruncation": true
+  },
+
+  // Specifies which files to include in the TypeScript compilation process
+  "include": ["src"],
+
+  //Specifies the files or directories to exclude from compilation.
+  "exclude": [
+    // Exclude node_modules as they are already type-checked by the compiler
+    "node_modules",
+    // Exclude output directory to avoid recompiling generated files
+    "dist",
+    // Exclude coverage reports generated during testing
+    "coverage"
+  ]
+  // You have some shared code (e.g., a set of utility functions or types) that both the app and node configurations rely on.
+  // You want to ensure that changes in one part of the project (e.g., backend changes in tsconfig.node.json) trigger rebuilds of the dependent code in tsconfig.app.json (e.g., React frontend).
+  // "references": [{ "path": "./tsconfig.node.json" }
+}

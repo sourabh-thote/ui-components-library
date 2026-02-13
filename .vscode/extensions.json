@@ -1,0 +1,35 @@
+{
+  "recommendations": [
+    //* React Snippets
+    "dsznajder.es7-react-js-snippets", // Provides React and ES7 code snippets for faster development
+    //* Git and Version Control
+    "eamodio.gitlens", // Enhances Git integration with detailed commit history and insights
+    "pflannery.vscode-versionlens", // Shows version info for dependencies in package.json
+    //* Code Formatting and Beautification
+    "esbenp.prettier-vscode", // Automatically formats code with Prettier
+    "aaron-bond.better-comments", // Adds color-coded comment styles (e.g., TODO, FIXME)
+    "bradlc.vscode-tailwindcss", // Provides Tailwind CSS class suggestions and IntelliSense
+    "formulahendry.auto-rename-tag", // Automatically renames paired HTML/XML tags
+    "formulahendry.auto-close-tag", // Automatically closes HTML/XML tags
+    "bradgashler.htmltagwrap", // Wraps code in HTML tags quickly
+    //* Linting, Errors & Code Quality
+    "usernamehw.errorlens", // Highlights errors and warnings inline
+    "dbaeumer.vscode-eslint", // Integrates ESLint for code linting
+    "yoavbls.pretty-ts-errors", // Displays prettier TypeScript error messages
+    "streetsidesoftware.code-spell-checker", // Checks for spelling mistakes in code
+    "shardulm94.trailing-spaces", // Highlights trailing spaces in your code
+    //* Auto Imports and Code Completion
+    "steoates.autoimport", // Automatically add missing imports
+    "christian-kohler.npm-intellisense", // Autocompletes npm packages in import statements
+    "christian-kohler.path-intellisense", // Autocompletes file paths in import statements
+    //* Indentation & Code Structure
+    "oderwat.indent-rainbow", // Highlights indentation levels with different colors for better readability
+    // File Icons and UI
+    "pkief.material-icon-theme", // Adds Material Design icons for files and folders
+    "ibm.output-colorizer", // Adds color to output logs for better readability
+    "visualstudioexptteam.vscodeintellicode", // Provides AI-assisted code completion suggestions
+    //* Miscellaneous
+    "doggy8088.quicktype-refresh", // Refreshes Quicktype code generation for APIs
+    "nhoizey.gremlins" // Highlights small bugs (gremlins) in your code
+  ]
+}

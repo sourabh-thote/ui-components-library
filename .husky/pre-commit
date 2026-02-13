@@ -1,0 +1,20 @@
+#!/usr/bin/env sh
+# The shebang line ensures the script runs with the `sh` shell
+# It's required for the proper execution of the Git hook
+
+. "$(dirname -- "$0")/_/husky.sh"
+# This line initializes Husky's environment and sets up the necessary Git hook context
+# It allows Husky to properly manage the pre-commit hook and run the specified commands
+
+# * npm run pre-commit-lint
+# Uncomment and use this if you want to run a custom linting script before committing.
+# For example, you could configure a specific linting command like `eslint` here.
+
+npx lint-staged
+# This command runs `lint-staged`, which applies Prettier (or any other formatters/linters)
+# to the files that are staged for commit.
+# It ensures your code is formatted before the commit is finalized.
+
+# * npm test
+# Uncomment this line if you want to run tests before committing.
+# This would ensure your tests pass before any commit is made.
